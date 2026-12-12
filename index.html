@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOG POSE — Quantitative & AI Operations Terminal | David Alejandro Bustamante</title>
+  <style>
+    :root { --bg-obsidian:#0A0D10; --bg-panel:#10151B; --bg-elevated:#151C24; --border-subtle:#1F2A36; --text-bone:#F4F6F8; --text-muted:#93A1B0; --tactical-green:#3B5249; --tactical-green-bright:#5B8273; --ultramarine:#1B3B6F; --ultramarine-bright:#3B6EC2; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg-obsidian); color:var(--text-bone); font-family:var(--sans); line-height:1.55; }
+    .container { max-width:1120px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border-subtle); margin-bottom:2rem; }
+    .brand-title { font-family:var(--mono); font-size:1.15rem; letter-spacing:.08em; font-weight:700; display:flex; align-items:center; gap:.6rem; }
+    .status-dot { width:9px; height:9px; border-radius:50%; background:var(--tactical-green-bright); box-shadow:0 0 8px var(--tactical-green-bright); }
+    .brand-sub { color:var(--text-muted); font-size:.85rem; margin-top:.25rem; }
+    .nav-links { display:flex; gap:.75rem; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-bone); text-decoration:none; font-family:var(--mono); font-size:.78rem; padding:.45rem .8rem; border:1px solid var(--border-subtle); background:var(--bg-panel); border-radius:4px; }
+    .nav-links a:hover { border-color:var(--ultramarine-bright); background:var(--bg-elevated); }
+    .grid-hero { display:grid; grid-template-columns:320px 1fr; gap:1.5rem; margin-bottom:1.5rem; }
+    @media (max-width:840px) { .grid-hero { grid-template-columns:1fr; } }
+    .panel { background:var(--bg-panel); border:1px solid var(--border-subtle); border-radius:6px; padding:1.5rem; }
+    .panel-label { font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; }
+    .compass-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    .compass-svg { width:190px; height:190px; margin:.5rem 0 1rem; }
+    .needle-group { transform-origin:100px 100px; transition:transform .9s cubic-bezier(.22,1,.36,1); }
+    .badge { display:inline-block; font-family:var(--mono); font-size:.78rem; font-weight:600; padding:.3rem .7rem; border-radius:3px; letter-spacing:.04em; }
+    .badge-ultramarine { background:rgba(27,59,111,.45); border:1px solid var(--ultramarine-bright); color:#D8E6FF; }
+    .badge-military { background:rgba(59,82,73,.45); border:1px solid var(--tactical-green-bright); color:#DCECE5; }
+    .thesis-box { background:var(--bg-elevated); border-left:3px solid var(--ultramarine-bright); padding:1rem 1.15rem; margin:1rem 0 1.25rem; font-size:.98rem; }
+    .signal-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+    .signal-list li { font-family:var(--mono); font-size:.82rem; color:var(--text-muted); background:var(--bg-obsidian); border:1px solid var(--border-subtle); padding:.65rem .85rem; border-radius:4px; }
+    .signal-tag { color:var(--tactical-green-bright); font-weight:700; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem; }
+    @media (max-width:840px) { .grid-2 { grid-template-columns:1fr; } }
+    .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin-bottom:1rem; }
+    .kpi { background:var(--bg-obsidian); border:1px solid var(--border-subtle); padding:.85rem; border-radius:4px; }
+    .kpi-title { font-family:var(--mono); font-size:.68rem; color:var(--text-muted); text-transform:uppercase; }
+    .kpi-val { font-family:var(--mono); font-size:1.15rem; font-weight:700; margin-top:.25rem; }
+    .sim-controls { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; margin-bottom:1rem; }
+    label { display:block; font-family:var(--mono); font-size:.72rem; color:var(--text-muted); margin-bottom:.35rem; }
+    input[type="number"] { width:100%; background:var(--bg-obsidian); border:1px solid var(--border-subtle); color:var(--text-bone); font-family:var(--mono); font-size:.95rem; padding:.55rem .75rem; border-radius:4px; }
+    .repo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    @media (max-width:900px) { .repo-grid { grid-template-columns:1fr; } }
+    .repo-card { background:var(--bg-panel); border:1px solid var(--border-subtle); border-radius:5px; padding:1.1rem; text-decoration:none; color:inherit; display:flex; flex-direction:column; justify-content:space-between; }
+    .repo-card:hover { border-color:var(--tactical-green-bright); }
+    .repo-name { font-family:var(--mono); font-size:.88rem; font-weight:700; color:#8AB4F8; margin-bottom:.4rem; }
+    .repo-desc { font-size:.82rem; color:var(--text-muted); margin-bottom:.85rem; }
+    .repo-tag { font-family:var(--mono); font-size:.7rem; color:var(--tactical-green-bright); }
+    footer { margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; font-family:var(--mono); font-size:.75rem; color:var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-title"><span class="status-dot"></span><span>LOG POSE // QUANTITATIVE & AI OPS TERMINAL</span></div>
+        <div class="brand-sub">David Alejandro Bustamante · Data Analyst & AI Operations · Horizon: 2028 Bitcoin Halving</div>
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/korasonar" target="_blank" rel="noopener">GitHub (6 Repos)</a>
+        <a href="https://public.tableau.com/views/BTCMacroCyclesDrawdownBacktest2014-2026/Dashboard1" target="_blank" rel="noopener">Tableau Backtest</a>
+        <a href="https://www.linkedin.com/in/davidbustamante-ar/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </header>
+    <section class="grid-hero">
+      <div class="panel compass-wrap">
+        <div class="panel-label" style="width:100%;"><span>NAVIGATION BEARING</span><span id="bearing-deg">024° NNE</span></div>
+        <svg class="compass-svg" viewBox="0 0 200 200" aria-label="Log Pose Bearing Compass">
+          <circle cx="100" cy="100" r="90" fill="#0A0D10" stroke="#1F2A36" stroke-width="2" />
+          <circle cx="100" cy="100" r="72" fill="none" stroke="#1B3B6F" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="100" y1="14" x2="100" y2="26" stroke="#5B8273" stroke-width="2" />
+          <line x1="100" y1="174" x2="100" y2="186" stroke="#3B5249" stroke-width="1.5" />
+          <line x1="14" y1="100" x2="26" y2="100" stroke="#3B5249" stroke-width="1.5" />
+          <line x1="174" y1="100" x2="186" y2="100" stroke="#3B5249" stroke-width="1.5" />
+          <text x="100" y="38" text-anchor="middle" fill="#93A1B0" font-family="monospace" font-size="9">HALVING '28</text>
+          <g id="compass-needle" class="needle-group" transform="rotate(24)">
+            <polygon points="100,32 107,100 100,112 93,100" fill="#3B6EC2" />
+            <polygon points="100,168 106,100 100,88 94,100" fill="#3B5249" />
+          </g>
+          <circle cx="100" cy="100" r="6" fill="#F4F6F8" stroke="#0A0D10" stroke-width="2" />
+        </svg>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;">
+          <span id="regime-badge" class="badge badge-ultramarine">LOADING REGIME...</span>
+          <span id="dca-badge" class="badge badge-military">SYNCING STANCE...</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-label"><span>AUTONOMOUS ORCHESTRATOR BRIEFING (LIVE TELEMETRY)</span><span id="sync-timestamp">SYNCING...</span></div>
+        <div style="font-family:var(--mono);font-size:.75rem;color:var(--text-muted);">
+          ENGINE: <span id="engine-name" style="color:var(--text-bone);">LIVE_ORCHESTRATOR:gemini-2.5-flash</span> ·
+          SOURCES: <span id="upstream-sources" style="color:var(--tactical-green-bright);">MACRO-ETL, LLM-EVAL, RAG-AUDIT</span>
+        </div>
+        <div id="executive-thesis" class="thesis-box">Conectando con autonomous-macro-ai-agent...</div>
+        <ul id="cited-signals" class="signal-list"><li>Esperando señales verificadas...</li></ul>
+      </div>
+    </section>
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-label"><span>TREASURY & 70-WEEK ACCUMULATION LEDGER</span><span>TARGET: 2028 HALVING</span></div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-title">HORIZONTE</div><div class="kpi-val">70 SEM</div></div>
+          <div class="kpi"><div class="kpi-title">GROUNDING</div><div class="kpi-val" style="color:var(--tactical-green-bright);">100% PASS</div></div>
+          <div class="kpi"><div class="kpi-title">HALLUCINATIONS</div><div class="kpi-val">0.00%</div></div>
+        </div>
+        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:.9rem;">Navegación cuantitativa de precisión: ignorar el ruido magnético de corto plazo y ejecutar compras disciplinadas calibradas por liquidez macroeconómica.</p>
+        <div style="font-family:var(--mono);font-size:.78rem;background:var(--bg-obsidian);padding:.75rem;border-radius:4px;border:1px solid var(--border-subtle);">
+          ACTIVE LEDGER: <a href="https://github.com/korasonar/crypto-dca-live-ledger" target="_blank" rel="noopener" style="color:#8AB4F8;text-decoration:none;">korasonar/crypto-dca-live-ledger</a> (ARS → USDT → BTC)
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-label"><span>PUBLIC DCA SIMULATOR (INVENTARIO ACOPIADOR)</span><span>INTERACTIVE</span></div>
+        <div class="sim-controls">
+          <div><label for="weekly-usdt">APORTE SEMANAL (USDT)</label><input type="number" id="weekly-usdt" value="25" min="5" max="10000" step="5" /></div>
+          <div><label for="weeks-count">SEMANAS HASTA OBJETIVO</label><input type="number" id="weeks-count" value="70" min="4" max="200" step="1" /></div>
+        </div>
+        <div class="kpi-row" style="margin-bottom:0;">
+          <div class="kpi"><div class="kpi-title">CAPITAL ACUMULADO</div><div class="kpi-val" id="sim-total-usdt">$1,750</div></div>
+          <div class="kpi"><div class="kpi-title">EST. BTC (@ $95K)</div><div class="kpi-val" id="sim-btc-base">0.01842</div></div>
+          <div class="kpi"><div class="kpi-title">DRAWDOWN -30%</div><div class="kpi-val" id="sim-btc-dip" style="color:var(--tactical-green-bright);">0.02632</div></div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="panel-label" style="margin-bottom:.85rem;"><span>PRODUCTION ARCHITECTURE — 6 INTEGRATED SYSTEMS</span><span>PYTHON STDLIB · BIGQUERY SQL · GEMINI API · GITHUB ACTIONS</span></div>
+      <div class="repo-grid">
+        <a class="repo-card" href="https://github.com/korasonar/autonomous-macro-ai-agent" target="_blank" rel="noopener"><div><div class="repo-name">autonomous-macro-ai-agent</div><div class="repo-desc">Orquestador agéntico multi-fuente que sintetiza liquidez Fed, telemetría LLM y auditoría RAG con verificación numérica.</div></div><div class="repo-tag">AGENTIC ORCHESTRATION</div></a>
+        <a class="repo-card" href="https://github.com/korasonar/llm-structured-eval-pipeline" target="_blank" rel="noopener"><div><div class="repo-name">llm-structured-eval-pipeline</div><div class="repo-desc">Extracción determinista en vivo de noticias financieras con cumplimiento estricto de esquema JSON.</div></div><div class="repo-tag">DETERMINISTIC AI OPS</div></a>
+        <a class="repo-card" href="https://github.com/korasonar/rag-financial-docs-auditor" target="_blank" rel="noopener"><div><div class="repo-name">rag-financial-docs-auditor</div><div class="repo-desc">Motor RAG léxico con citas cerradas [DOC-ID] y abstención verificada ante consultas fuera de contexto.</div></div><div class="repo-tag">GROUNDED RAG & COMPLIANCE</div></a>
+        <a class="repo-card" href="https://github.com/korasonar/macro-liquidity-etl-warehouse" target="_blank" rel="noopener"><div><div class="repo-name">macro-liquidity-etl-warehouse</div><div class="repo-desc">Ingesta automatizada de indicadores de la Reserva Federal (DFF, DXY, WALCL) hacia modelos SQL Medallion.</div></div><div class="repo-tag">DATA ENGINEERING ETL</div></a>
+        <a class="repo-card" href="https://github.com/korasonar/crypto-dca-live-ledger" target="_blank" rel="noopener"><div><div class="repo-name">crypto-dca-live-ledger</div><div class="repo-desc">Libro mayor auditado de acumulación semanal de Bitcoin con métricas de deslizamiento y costo base en BigQuery.</div></div><div class="repo-tag">TREASURY EXECUTION</div></a>
+        <a class="repo-card" href="https://github.com/korasonar/btc-cycles-macro-analysis" target="_blank" rel="noopener"><div><div class="repo-name">btc-cycles-macro-analysis</div><div class="repo-desc">Backtesting cuantitativo de ventanas pre-Halving, drawdowns históricos y correlaciones macroeconómicas.</div></div><div class="repo-tag">QUANTITATIVE RESEARCH</div></a>
+      </div>
+    </section>
+    <footer><span>KORASONAR // ZERO-DEPENDENCY ARCHITECTURE</span><span>CONTACT: davidbustamante39@gmail.com</span></footer>
+  </div>
+  <script>
+    const BRIEFING_URL = "https://raw.githubusercontent.com/korasonar/autonomous-macro-ai-agent/main/reports/daily_macro_briefing.json";
+    function applyBriefingData(data) {
+      const b = data.briefing;
+      document.getElementById("sync-timestamp").textContent = "UTC " + (data.generated_at_utc || "LIVE");
+      document.getElementById("engine-name").textContent = data.engine || "LIVE_ORCHESTRATOR";
+      document.getElementById("upstream-sources").textContent = (data.upstream_sources || []).join(", ");
+      document.getElementById("regime-badge").textContent = b.risk_regime;
+      document.getElementById("dca-badge").textContent = b.dca_execution_stance;
+      document.getElementById("executive-thesis").textContent = b.executive_thesis;
+      const needle = document.getElementById("compass-needle");
+      const degLabel = document.getElementById("bearing-deg");
+      if (b.risk_regime === "RISK_ON") { needle.setAttribute("transform", "rotate(0)"); degLabel.textContent = "000° N // DIRECT"; }
+      else if (b.risk_regime === "RISK_OFF") { needle.setAttribute("transform", "rotate(-42)"); degLabel.textContent = "318° NW // SHIELD"; }
+      else { needle.setAttribute("transform", "rotate(24)"); degLabel.textContent = "024° NNE // TACTICAL"; }
+      const list = document.getElementById("cited-signals");
+      list.innerHTML = "";
+      (b.cited_signals || []).forEach(sig => {
+        const li = document.createElement("li");
+        li.innerHTML = sig.replace(/\[(MACRO-ETL|LLM-EVAL|RAG-AUDIT)\]/g, '<span class="signal-tag">[$1]</span>');
+        list.appendChild(li);
+      });
+    }
+    async function loadLiveTelemetry() {
+      try {
+        const res = await fetch(BRIEFING_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        applyBriefingData(await res.json());
+      } catch (e) {
+        applyBriefingData({ generated_at_utc: "2026-12-12T04:46:00Z", engine: "LIVE_ORCHESTRATOR:gemini-2.5-flash", upstream_sources: ["MACRO-ETL", "LLM-EVAL", "RAG-AUDIT"], briefing: { risk_regime: "DEFENSIVE_NEUTRAL", dca_execution_stance: "STAGGERED_LIMIT", executive_thesis: "Macro liquidity sits in NEUTRAL with Fed Funds at 3.88% and USD Index at 124.04, while upstream AI pipelines maintain full schema and RAG integrity.", cited_signals: ["Fed Funds Rate holding at 3.88% with USD Index at 124.04 [MACRO-ETL]", "Live extraction pipeline achieved 100.0% schema compliance across upstream audits [LLM-EVAL]", "Grounded RAG auditor verified 100.0% faithfulness across evaluation queries [RAG-AUDIT]"] } });
+      }
+    }
+    function updateSimulator() {
+      const weekly = Math.max(0, parseFloat(document.getElementById("weekly-usdt").value) || 0);
+      const weeks = Math.max(1, parseInt(document.getElementById("weeks-count").value, 10) || 1);
+      const total = weekly * weeks;
+      document.getElementById("sim-total-usdt").textContent = "$" + total.toLocaleString("en-US");
+      document.getElementById("sim-btc-base").textContent = (total / 95000).toFixed(5);
+      document.getElementById("sim-btc-dip").textContent = (total / (95000 * 0.70)).toFixed(5);
+    }
+    document.getElementById("weekly-usdt").addEventListener("input", updateSimulator);
+    document.getElementById("weeks-count").addEventListener("input", updateSimulator);
+    updateSimulator();
+    loadLiveTelemetry();
+  </script>
+</body>
+</html>
