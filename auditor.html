@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Way Procurement Auditor | Enterprise Document AI — David Alejandro Bustamante</title>
+  <style>
+    :root { --bg-obsidian:#0A0D10; --bg-panel:#10151B; --bg-elevated:#151C24; --border-subtle:#1F2A36; --text-bone:#F4F6F8; --text-muted:#93A1B0; --tactical-green:#3B5249; --tactical-green-bright:#5B8273; --ultramarine:#1B3B6F; --ultramarine-bright:#3B6EC2; --alert-red:#8C3B3B; --alert-text:#F5C2C2; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg-obsidian); color:var(--text-bone); font-family:var(--sans); line-height:1.55; }
+    .container { max-width:1040px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border-subtle); margin-bottom:1.75rem; }
+    .brand-title { font-family:var(--mono); font-size:1.1rem; letter-spacing:.06em; font-weight:700; display:flex; align-items:center; gap:.6rem; }
+    .status-dot { width:9px; height:9px; border-radius:50%; background:var(--tactical-green-bright); box-shadow:0 0 8px var(--tactical-green-bright); }
+    .brand-sub { color:var(--text-muted); font-size:.84rem; margin-top:.2rem; }
+    .nav-links { display:flex; gap:.65rem; flex-wrap:wrap; }
+    .nav-links a { color:var(--text-bone); text-decoration:none; font-family:var(--mono); font-size:.76rem; padding:.45rem .8rem; border:1px solid var(--border-subtle); background:var(--bg-panel); border-radius:4px; }
+    .nav-links a:hover { border-color:var(--ultramarine-bright); }
+    .panel { background:var(--bg-panel); border:1px solid var(--border-subtle); border-radius:6px; padding:1.5rem; }
+    .panel-label { font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+    .badge { display:inline-block; font-family:var(--mono); font-size:.76rem; font-weight:600; padding:.3rem .7rem; border-radius:3px; letter-spacing:.04em; }
+    .badge-military { background:rgba(59,82,73,.45); border:1px solid var(--tactical-green-bright); color:#DCECE5; }
+    .badge-alert { background:rgba(140,59,59,.35); border:1px solid var(--alert-red); color:var(--alert-text); }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1rem; }
+    .sim-controls { display:grid; grid-template-columns:1fr 1fr 2fr; gap:.85rem; margin-bottom:1rem; }
+    .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; }
+    @media (max-width:840px) { .grid-3, .sim-controls, .kpi-row { grid-template-columns:1fr; } }
+    .kpi { background:var(--bg-obsidian); border:1px solid var(--border-subtle); padding:.85rem; border-radius:4px; }
+    .kpi-title { font-family:var(--mono); font-size:.68rem; color:var(--text-muted); text-transform:uppercase; }
+    .kpi-val { font-family:var(--mono); font-size:1.1rem; font-weight:700; margin-top:.25rem; }
+    label { display:block; font-family:var(--mono); font-size:.72rem; color:var(--text-muted); margin-bottom:.35rem; }
+    input[type="number"], textarea { width:100%; background:var(--bg-obsidian); border:1px solid var(--border-subtle); color:var(--text-bone); font-family:var(--mono); font-size:.86rem; padding:.6rem .75rem; border-radius:4px; }
+    textarea { min-height:92px; resize:vertical; line-height:1.45; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.1rem; }
+    button { cursor:pointer; font-family:var(--mono); font-size:.76rem; font-weight:600; padding:.55rem .95rem; border-radius:4px; border:1px solid var(--border-subtle); background:var(--bg-elevated); color:var(--text-bone); }
+    button:hover { border-color:var(--ultramarine-bright); }
+    button.btn-primary { background:var(--ultramarine); border-color:var(--ultramarine-bright); }
+    button.btn-tactical { background:var(--tactical-green); border-color:var(--tactical-green-bright); }
+    .signal-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+    .signal-list li { font-family:var(--mono); font-size:.82rem; color:var(--text-muted); background:var(--bg-obsidian); border:1px solid var(--border-subtle); padding:.7rem .85rem; border-radius:4px; }
+    .signal-tag { color:var(--tactical-green-bright); font-weight:700; }
+    footer { margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; font-family:var(--mono); font-size:.75rem; color:var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-title"><span class="status-dot"></span><span>3-WAY PROCUREMENT AUDITOR // ACCOUNTS PAYABLE ENGINE</span></div>
+        <div class="brand-sub">Conciliación Tripartita Determinista (Orden de Compra + Remito Físico + Factura)</div>
+      </div>
+      <nav class="nav-links">
+        <a href="./index.html">← Terminal Principal</a>
+        <a href="https://github.com/korasonar/autonomous-3way-procurement-auditor" target="_blank" rel="noopener">Código Fuente (GitHub)</a>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <div class="panel-label">
+        <span>MOTOR DE AUDITORÍA FINANCIERA (4 COMPUERTAS DETERMINISTAS)</span>
+        <span id="audit-status-badge" class="badge badge-alert">HOLD_PARTIAL_DISPUTE</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="loadProcurementPreset('dispute')">Ejemplo 1: Faltante + Sobreprecio + Flete</button>
+        <button type="button" class="btn-primary" onclick="loadProcurementPreset('clean')">Ejemplo 2: Conciliación Limpia 100%</button>
+        <button type="button" onclick="clearFields()">Limpiar Campos</button>
+        <button type="button" class="btn-tactical" onclick="runThreeWaySandbox()">Auditar 3-Way Match</button>
+        <button type="button" id="copy-claim-btn" onclick="copyDisputeNotice()">Copiar Dictamen para WhatsApp</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="po-input">1. PRESUPUESTO / ORDEN DE COMPRA (PO)</label>
+          <textarea id="po-input" placeholder="Ej: 40 bolsas Cemento 50kg @ $11500"></textarea>
+        </div>
+        <div>
+          <label for="grn-input">2. REMITO RECIBIDO EN OBRA (GRN)</label>
+          <textarea id="grn-input" placeholder="Ej: 35 bolsas Cemento 50kg"></textarea>
+        </div>
+        <div>
+          <label for="inv-input">3. FACTURA DEL PROVEEDOR (INV)</label>
+          <textarea id="inv-input" placeholder="Ej: 40 bolsas Cemento 50kg @ $12200"></textarea>
+        </div>
+      </div>
+      <div class="sim-controls">
+        <div><label for="inv-tax-input">IVA (%)</label><input type="number" id="inv-tax-input" value="21" step="0.5" /></div>
+        <div><label for="inv-declared-input">TOTAL FACTURADO ($)</label><input type="number" id="inv-declared-input" value="901450" step="100" /></div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-title">A PAGAR LIMPIO</div><div class="kpi-val" id="audit-payable" style="color:var(--tactical-green-bright);">$755,645</div></div>
+          <div class="kpi"><div class="kpi-title">A RETENER (DISPUTA)</div><div class="kpi-val" id="audit-holdback" style="color:var(--alert-text);">$145,805</div></div>
+          <div class="kpi"><div class="kpi-title">MATCH SEMÁNTICO</div><div class="kpi-val" id="audit-match-conf">0.750</div></div>
+        </div>
+      </div>
+      <ul id="audit-findings-list" class="signal-list"></ul>
+    </section>
+
+    <footer><span>KORASONAR // ENTERPRISE DOCUMENT AI</span><span>GITHUB: korasonar/autonomous-3way-procurement-auditor</span></footer>
+  </div>
+
+  <script>
+    let lastDisputeSummary = "";
+    const STOPWORDS = new Set(["de","del","la","el","los","las","x","por","servicio","bolsa","bolsas","barra","barras","varilla","varillas","cano","canos","rollo","rollos"]);
+
+    function tokenizeItem(desc) {
+      const clean = desc.toLowerCase().replace(/[^a-z0-9\s\.\/]/g, " ").replace(/(\d+)\s*(kg|mm|m|a)\b/g, "$1$2");
+      const out = new Set();
+      clean.split(/\s+/).forEach(t => {
+        if (!t || t.length < 2 || STOPWORDS.has(t)) return;
+        if (t === "loma" || t === "negra" || t === "portland") out.add("cemento_portland");
+        else if (t === "valvulas" || t === "valvula") out.add("valvula");
+        else if (t === "esfericas" || t === "esferica") out.add("esferica");
+        else if (t === "termomagneticas" || t === "termomagnetica") out.add("termomagnetica");
+        else if (t === "bipolares" || t === "bipolar") out.add("bipolar");
+        else out.add(t);
+      });
+      return out;
+    }
+
+    function jaccardSim(a, b) {
+      if (!a.size || !b.size) return 0;
+      let inter = 0;
+      a.forEach(x => { if (b.has(x)) inter++; });
+      return inter / new Set([...a, ...b]).size;
+    }
+
+    function parseLineItems(raw, withPrice) {
+      const items = [];
+      raw.split(/[;\n]+/).forEach(seg => {
+        const s = seg.replace(/=\s*\$?\s*[\d.,]+/g, "").trim();
+        if (!s) return;
+        const m = s.match(/^(\d+(?:[.,]\d+)?)\s+(.+?)(?:\s*@\s*\$?\s*(\d+(?:[.,]\d+)?))?$/);
+        if (!m) return;
+        items.push({ desc: m[2].trim(), qty: parseFloat(m[1].replace(",", ".")), price: m[3] ? parseFloat(m[3].replace(",", ".")) : 0 });
+      });
+      return items;
+    }
+
+    function resolveBestMatch(invDesc, candidates, usedSet) {
+      const invTok = tokenizeItem(invDesc);
+      let best = null, bestIdx = -1, bestScore = 0;
+      candidates.forEach((c, idx) => {
+        if (usedSet.has(idx)) return;
+        const sc = jaccardSim(invTok, tokenizeItem(c.desc));
+        if (sc > bestScore) { bestScore = sc; best = c; bestIdx = idx; }
+      });
+      if (bestScore >= 0.35 && bestIdx >= 0) { usedSet.add(bestIdx); return { match: best, score: bestScore }; }
+      return { match: null, score: bestScore };
+    }
+
+    function runThreeWaySandbox() {
+      const poItems = parseLineItems(document.getElementById("po-input").value, true);
+      const grnItems = parseLineItems(document.getElementById("grn-input").value, false);
+      const invItems = parseLineItems(document.getElementById("inv-input").value, true);
+      const taxRate = (parseFloat(document.getElementById("inv-tax-input").value) || 0) / 100;
+
+      const computedSub = invItems.reduce((acc, i) => acc + i.qty * i.price, 0);
+      const expectedGross = Math.round((computedSub * (1 + taxRate)) * 100) / 100;
+      const declaredInput = parseFloat(document.getElementById("inv-declared-input").value);
+      const declaredTotal = isNaN(declaredInput) ? expectedGross : declaredInput;
+
+      const findings = [];
+      const mathDelta = Math.round((declaredTotal - expectedGross) * 100) / 100;
+      if (Math.abs(mathDelta) > 1) {
+        findings.push("[MATH_MISMATCH] Total facturado ($" + declaredTotal.toLocaleString("en-US") + ") difiere en $" + mathDelta.toLocaleString("en-US") + " de la suma + IVA ($" + expectedGross.toLocaleString("en-US") + ").");
+      }
+
+      let approvedNet = 0;
+      const usedPo = new Set(), usedGrn = new Set(), scores = [];
+
+      invItems.forEach(line => {
+        const poRes = resolveBestMatch(line.desc, poItems, usedPo);
+        const grnRes = resolveBestMatch(line.desc, grnItems, usedGrn);
+        if (!poRes.match) {
+          const unappGross = Math.round(line.qty * line.price * (1 + taxRate) * 100) / 100;
+          findings.push("[UNAPPROVED_ITEM] '" + line.desc + "' ($" + unappGross.toLocaleString("en-US") + " c/IVA) no figura en el presupuesto aprobado.");
+          return;
+        }
+        scores.push(poRes.score);
+        const grnQty = grnRes.match ? grnRes.match.qty : 0;
+        approvedNet += Math.min(line.qty, grnQty) * Math.min(line.price, poRes.match.price);
+
+        if (line.qty > grnQty) findings.push("[OVER_BILLED_QTY] '" + line.desc + "': facturadas " + line.qty + " un. vs " + grnQty + " recibidas en remito.");
+        if (line.price > poRes.match.price + 0.01) findings.push("[PRICE_VARIANCE] '" + line.desc + "': facturado @ $" + line.price.toLocaleString("en-US") + " vs pactado @ $" + poRes.match.price.toLocaleString("en-US") + ".");
+      });
+
+      const approvedTotal = Math.round(approvedNet * (1 + taxRate) * 100) / 100;
+      const holdback = Math.max(0, Math.round((declaredTotal - approvedTotal) * 100) / 100);
+      const avgConf = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+      const isClean = findings.length === 0 && holdback <= 1;
+
+      const badge = document.getElementById("audit-status-badge");
+      badge.textContent = isClean ? "AUTO_APPROVE_PAYMENT" : "HOLD_PARTIAL_DISPUTE";
+      badge.className = isClean ? "badge badge-military" : "badge badge-alert";
+
+      document.getElementById("audit-payable").textContent = "$" + approvedTotal.toLocaleString("en-US");
+      document.getElementById("audit-holdback").textContent = "$" + holdback.toLocaleString("en-US");
+      document.getElementById("audit-match-conf").textContent = avgConf.toFixed(3);
+
+      const ul = document.getElementById("audit-findings-list");
+      ul.innerHTML = "";
+      if (isClean) {
+        const li = document.createElement("li");
+        li.innerHTML = '<span class="signal-tag">[100% VERIFIED]</span> Cantidades físicas, precios pactados y suma impositiva conciliados sin desvíos.';
+        ul.appendChild(li);
+      } else {
+        findings.forEach(f => {
+          const li = document.createElement("li");
+          li.innerHTML = f.replace(/^(\[[A-Z_]+\])/, '<span style="color:#F5C2C2;font-weight:700;">$1</span>');
+          ul.appendChild(li);
+        });
+      }
+
+      lastDisputeSummary = "AUDITORÍA 3-WAY MATCH | Facturado: $" + declaredTotal.toLocaleString("en-US") +
+        " | A Pagar Limpio: $" + approvedTotal.toLocaleString("en-US") +
+        " | Retención en Disputa: $" + holdback.toLocaleString("en-US") +
+        (findings.length ? "\nDetalle:\n- " + findings.join("\n- ") : "\nEstado: Aprobado sin observaciones.");
+    }
+
+    function clearFields() {
+      document.getElementById("po-input").value = "";
+      document.getElementById("grn-input").value = "";
+      document.getElementById("inv-input").value = "";
+      document.getElementById("inv-declared-input").value = "";
+      document.getElementById("audit-payable").textContent = "$0";
+      document.getElementById("audit-holdback").textContent = "$0";
+      document.getElementById("audit-match-conf").textContent = "0.000";
+      document.getElementById("audit-findings-list").innerHTML = "";
+    }
+
+    function loadProcurementPreset(type) {
+      if (type === "clean") {
+        document.getElementById("po-input").value = "10 canos termofusion agua 25mm @ $9200;\n4 valvulas esfericas bronce 3/4 @ $24800";
+        document.getElementById("grn-input").value = "10 canos termofusion 25mm;\n4 valvulas esfericas bronce 3/4";
+        document.getElementById("inv-input").value = "10 cano termofusion 25 mm @ $9200;\n4 valvula esferica bronce 3/4 @ $24800";
+        document.getElementById("inv-tax-input").value = "21";
+        document.getElementById("inv-declared-input").value = "231352";
+      } else {
+        document.getElementById("po-input").value = "40 bolsas Cemento Loma Negra 50kg @ $11500;\n12 barras Hierro Construccion 12mm @ $18500";
+        document.getElementById("grn-input").value = "35 bolsas Cemento Loma Negra 50kg;\n12 barras Hierro 12mm";
+        document.getElementById("inv-input").value = "40 bolsas Cemento Portland x 50 kg @ $12200;\n12 varillas Hierro 12 mm @ $18500;\n1 servicio Flete Descarga Obra @ $35000";
+        document.getElementById("inv-tax-input").value = "21";
+        document.getElementById("inv-declared-input").value = "901450";
+      }
+      runThreeWaySandbox();
+    }
+
+    function copyDisputeNotice() {
+      if (navigator.clipboard && lastDisputeSummary) {
+        navigator.clipboard.writeText(lastDisputeSummary);
+        const btn = document.getElementById("copy-claim-btn");
+        btn.textContent = "Dictamen Copiado";
+        setTimeout(() => { btn.textContent = "Copiar Dictamen para WhatsApp"; }, 1800);
+      }
+    }
+
+    loadProcurementPreset("dispute");
+  </script>
+</body>
+</html>
