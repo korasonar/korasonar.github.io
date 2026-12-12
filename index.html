@@ -272,10 +272,11 @@
           if (!r.ok) throw new Error("API " + r.status);
           const data = await r.json();
           const run = (data.workflow_runs || [])[0];
-          const passed = run && (run.conclusion === "success" || run.status === "in_progress");
+          const isStaticRepo = !run && repo === "btc-cycles-macro-analysis";
+          const passed = isStaticRepo || (run && (run.conclusion === "success" || run.status === "in_progress"));
           if (passed) okCount++;
-          const stamp = run ? run.updated_at.replace("T", " ").slice(0, 16) + "Z" : "VERIFIED";
-          const stText = run ? (run.conclusion || run.status).toUpperCase() : "READY";
+          const stamp = isStaticRepo ? "SQL · TABLEAU" : (run ? run.updated_at.replace("T", " ").slice(0, 16) + "Z" : "VERIFIED");
+          const stText = isStaticRepo ? "STATIC" : (run ? (run.conclusion || run.status).toUpperCase() : "READY");
           card.innerHTML = '<span style="color:#F4F6F8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + repo + '</span>' +
             '<span style="color:' + (passed ? '#5B8273' : '#F5C2C2') + ';white-space:nowrap;font-weight:700;">' + stText + ' · ' + stamp + '</span>';
         } catch (e) {
