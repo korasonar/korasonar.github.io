@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LOG POSE — Quantitative & AI Operations Terminal | David Alejandro Bustamante</title>
   <style>
-    :root { --bg-obsidian:#0A0D10; --bg-panel:#10151B; --bg-elevated:#151C24; --border-subtle:#1F2A36; --text-bone:#F4F6F8; --text-muted:#93A1B0; --tactical-green:#3B5249; --tactical-green-bright:#5B8273; --ultramarine:#1B3B6F; --ultramarine-bright:#3B6EC2; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    :root { --bg-obsidian:#0A0D10; --bg-panel:#10151B; --bg-elevated:#151C24; --border-subtle:#1F2A36; --text-bone:#F4F6F8; --text-muted:#93A1B0; --tactical-green:#3B5249; --tactical-green-bright:#5B8273; --ultramarine:#1B3B6F; --ultramarine-bright:#3B6EC2; --alert-red:#8C3B3B; --alert-text:#F5C2C2; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg-obsidian); color:var(--text-bone); font-family:var(--sans); line-height:1.55; }
     .container { max-width:1120px; margin:0 auto; padding:2rem 1.25rem 4rem; }
@@ -19,27 +19,36 @@
     .ticker-pill { font-family:var(--mono); font-size:.78rem; padding:.45rem .8rem; border:1px solid var(--tactical-green-bright); background:rgba(59,82,73,.25); color:#DCECE5; border-radius:4px; font-weight:700; }
     .grid-hero { display:grid; grid-template-columns:320px 1fr; gap:1.5rem; margin-bottom:1.5rem; }
     @media (max-width:840px) { .grid-hero { grid-template-columns:1fr; } }
-    .panel { background:var(--bg-panel); border:1px solid var(--border-subtle); border-radius:6px; padding:1.5rem; }
-    .panel-label { font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+    .panel { background:var(--bg-panel); border:1px solid var(--border-subtle); border-radius:6px; padding:1.5rem; margin-bottom:1.5rem; }
+    .grid-hero .panel, .grid-2 .panel { margin-bottom:0; }
+    .panel-label { font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
     .compass-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
     .compass-svg { width:190px; height:190px; margin:.5rem 0 1rem; }
     .needle-group { transform-origin:100px 100px; transition:transform .9s cubic-bezier(.22,1,.36,1); }
-    .badge { display:inline-block; font-family:var(--mono); font-size:.78rem; font-weight:600; padding:.3rem .7rem; border-radius:3px; letter-spacing:.04em; }
+    .badge { display:inline-block; font-family:var(--mono); font-size:.76rem; font-weight:600; padding:.3rem .7rem; border-radius:3px; letter-spacing:.04em; }
     .badge-ultramarine { background:rgba(27,59,111,.45); border:1px solid var(--ultramarine-bright); color:#D8E6FF; }
     .badge-military { background:rgba(59,82,73,.45); border:1px solid var(--tactical-green-bright); color:#DCECE5; }
+    .badge-alert { background:rgba(140,59,59,.35); border:1px solid var(--alert-red); color:var(--alert-text); }
     .thesis-box { background:var(--bg-elevated); border-left:3px solid var(--ultramarine-bright); padding:1rem 1.15rem; margin:1rem 0 1.25rem; font-size:.98rem; }
     .signal-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
     .signal-list li { font-family:var(--mono); font-size:.82rem; color:var(--text-muted); background:var(--bg-obsidian); border:1px solid var(--border-subtle); padding:.65rem .85rem; border-radius:4px; }
     .signal-tag { color:var(--tactical-green-bright); font-weight:700; }
     .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem; }
-    @media (max-width:840px) { .grid-2 { grid-template-columns:1fr; } }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1rem; }
+    @media (max-width:840px) { .grid-2, .grid-3 { grid-template-columns:1fr; } }
     .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin-bottom:1rem; }
     .kpi { background:var(--bg-obsidian); border:1px solid var(--border-subtle); padding:.85rem; border-radius:4px; }
     .kpi-title { font-family:var(--mono); font-size:.68rem; color:var(--text-muted); text-transform:uppercase; }
     .kpi-val { font-family:var(--mono); font-size:1.1rem; font-weight:700; margin-top:.25rem; }
     .sim-controls { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; margin-bottom:1rem; }
     label { display:block; font-family:var(--mono); font-size:.72rem; color:var(--text-muted); margin-bottom:.35rem; }
-    input[type="number"] { width:100%; background:var(--bg-obsidian); border:1px solid var(--border-subtle); color:var(--text-bone); font-family:var(--mono); font-size:.95rem; padding:.55rem .75rem; border-radius:4px; }
+    input[type="number"], textarea { width:100%; background:var(--bg-obsidian); border:1px solid var(--border-subtle); color:var(--text-bone); font-family:var(--mono); font-size:.85rem; padding:.55rem .75rem; border-radius:4px; }
+    textarea { min-height:76px; resize:vertical; line-height:1.4; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1rem; }
+    button { cursor:pointer; font-family:var(--mono); font-size:.76rem; font-weight:600; padding:.5rem .9rem; border-radius:4px; border:1px solid var(--border-subtle); background:var(--bg-elevated); color:var(--text-bone); transition:border-color .2s, background .2s; }
+    button:hover { border-color:var(--ultramarine-bright); }
+    button.btn-primary { background:var(--ultramarine); border-color:var(--ultramarine-bright); }
+    button.btn-tactical { background:var(--tactical-green); border-color:var(--tactical-green-bright); }
     .chart-box { background:var(--bg-obsidian); border:1px solid var(--border-subtle); border-radius:4px; padding:.75rem; margin-top:1rem; }
     .chart-legend { display:flex; justify-content:space-between; font-family:var(--mono); font-size:.68rem; color:var(--text-muted); margin-bottom:.4rem; }
     .repo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:1rem; }
@@ -65,6 +74,7 @@
         <a href="https://www.linkedin.com/in/davidbustamante-ar/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </header>
+
     <section class="grid-hero">
       <div class="panel compass-wrap">
         <div class="panel-label" style="width:100%;"><span>NAVIGATION BEARING</span><span id="bearing-deg">024° NNE</span></div>
@@ -97,6 +107,44 @@
         <ul id="cited-signals" class="signal-list"><li>Esperando señales verificadas...</li></ul>
       </div>
     </section>
+
+    <section class="panel">
+      <div class="panel-label">
+        <span>INTERACTIVE 3-WAY PROCUREMENT SANDBOX (PO + REMITO + FACTURA)</span>
+        <span id="audit-status-badge" class="badge badge-alert">HOLD_PARTIAL_DISPUTE</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="loadProcurementPreset('dispute')">Preset 1: Corralón (Faltante + Sobreprecio + Flete)</button>
+        <button type="button" onclick="loadProcurementPreset('clean')">Preset 2: Sanitarios (Conciliación Limpia 100%)</button>
+        <button type="button" class="btn-tactical" onclick="runThreeWaySandbox()">Auditar 3-Way Match</button>
+        <button type="button" id="copy-claim-btn" onclick="copyDisputeNotice()">Copiar Reclamo Proveedor</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="po-input">1. ORDEN DE COMPRA / PRESUPUESTO (PO)</label>
+          <textarea id="po-input"></textarea>
+        </div>
+        <div>
+          <label for="grn-input">2. REMITO RECEPCIÓN FÍSICA (GRN)</label>
+          <textarea id="grn-input"></textarea>
+        </div>
+        <div>
+          <label for="inv-input">3. FACTURA DEL PROVEEDOR (INV)</label>
+          <textarea id="inv-input"></textarea>
+        </div>
+      </div>
+      <div class="sim-controls" style="grid-template-columns:1fr 1fr 2fr;">
+        <div><label for="inv-tax-input">IVA / TAX (%)</label><input type="number" id="inv-tax-input" value="21" step="0.5" /></div>
+        <div><label for="inv-declared-input">TOTAL FACTURADO ($)</label><input type="number" id="inv-declared-input" value="901450" step="100" /></div>
+        <div class="kpi-row" style="margin-bottom:0;">
+          <div class="kpi"><div class="kpi-title">A PAGAR LIMPIO</div><div class="kpi-val" id="audit-payable" style="color:var(--tactical-green-bright);">$755,645</div></div>
+          <div class="kpi"><div class="kpi-title">A RETENER (DISPUTA)</div><div class="kpi-val" id="audit-holdback" style="color:var(--alert-text);">$145,805</div></div>
+          <div class="kpi"><div class="kpi-title">MATCH SEMÁNTICO</div><div class="kpi-val" id="audit-match-conf">0.750</div></div>
+        </div>
+      </div>
+      <ul id="audit-findings-list" class="signal-list"></ul>
+    </section>
+
     <section class="grid-2">
       <div class="panel">
         <div class="panel-label"><span>TREASURY & 70-WEEK ACCUMULATION LEDGER</span><span>TARGET: 2028 HALVING</span></div>
@@ -133,6 +181,7 @@
         </div>
       </div>
     </section>
+
     <section>
       <div class="panel-label" style="margin-bottom:.85rem;"><span>PRODUCTION ARCHITECTURE — 7 INTEGRATED SYSTEMS</span><span>PYTHON STDLIB · BIGQUERY SQL · GEMINI API · GITHUB ACTIONS</span></div>
       <div class="repo-grid">
@@ -145,11 +194,167 @@
         <a class="repo-card" href="https://github.com/korasonar/btc-cycles-macro-analysis" target="_blank" rel="noopener"><div><div class="repo-name">btc-cycles-macro-analysis</div><div class="repo-desc">Backtesting cuantitativo de ventanas pre-Halving, drawdowns históricos y correlaciones macroeconómicas.</div></div><div class="repo-tag">QUANTITATIVE RESEARCH</div></a>
       </div>
     </section>
+
     <footer><span>KORASONAR // ZERO-DEPENDENCY ARCHITECTURE</span><span>CONTACT: davidbustamante39@gmail.com</span></footer>
   </div>
+
   <script>
     const BRIEFING_URL = "https://raw.githubusercontent.com/korasonar/autonomous-macro-ai-agent/main/reports/daily_macro_briefing.json";
     let liveBtcPrice = 95000;
+    let lastDisputeSummary = "";
+
+    const STOPWORDS = new Set(["de","del","la","el","los","las","x","por","servicio","bolsa","bolsas","barra","barras","varilla","varillas","cano","canos","rollo","rollos"]);
+
+    function tokenizeItem(desc) {
+      const clean = desc.toLowerCase().replace(/[^a-z0-9\s\.\/]/g, " ").replace(/(\d+)\s*(kg|mm|m|a)\b/g, "$1$2");
+      const out = new Set();
+      clean.split(/\s+/).forEach(t => {
+        if (!t || t.length < 2 || STOPWORDS.has(t)) return;
+        if (t === "loma" || t === "negra" || t === "portland") out.add("cemento_portland");
+        else if (t === "valvulas" || t === "valvula") out.add("valvula");
+        else if (t === "esfericas" || t === "esferica") out.add("esferica");
+        else if (t === "termomagneticas" || t === "termomagnetica") out.add("termomagnetica");
+        else if (t === "bipolares" || t === "bipolar") out.add("bipolar");
+        else out.add(t);
+      });
+      return out;
+    }
+
+    function jaccardSim(a, b) {
+      if (!a.size || !b.size) return 0;
+      let inter = 0;
+      a.forEach(x => { if (b.has(x)) inter++; });
+      const union = new Set([...a, ...b]).size;
+      return inter / union;
+    }
+
+    function parseLineItems(raw, withPrice) {
+      const items = [];
+      raw.split(/[;\n]+/).forEach(seg => {
+        const s = seg.replace(/=\s*\$?\s*[\d.,]+/g, "").trim();
+        if (!s) return;
+        const m = s.match(/^(\d+(?:[.,]\d+)?)\s+(.+?)(?:\s*@\s*\$?\s*(\d+(?:[.,]\d+)?))?$/);
+        if (!m) return;
+        const qty = parseFloat(m[1].replace(",", "."));
+        const desc = m[2].trim();
+        const price = m[3] ? parseFloat(m[3].replace(",", ".")) : 0;
+        items.push(withPrice ? { desc, qty, price } : { desc, qty });
+      });
+      return items;
+    }
+
+    function resolveBestMatch(invDesc, candidates, usedSet) {
+      const invTok = tokenizeItem(invDesc);
+      let best = null, bestIdx = -1, bestScore = 0;
+      candidates.forEach((c, idx) => {
+        if (usedSet.has(idx)) return;
+        const sc = jaccardSim(invTok, tokenizeItem(c.desc));
+        if (sc > bestScore) { bestScore = sc; best = c; bestIdx = idx; }
+      });
+      if (bestScore >= 0.35 && bestIdx >= 0) { usedSet.add(bestIdx); return { match: best, score: bestScore }; }
+      return { match: null, score: bestScore };
+    }
+
+    function runThreeWaySandbox() {
+      const poItems = parseLineItems(document.getElementById("po-input").value, true);
+      const grnItems = parseLineItems(document.getElementById("grn-input").value, false);
+      const invItems = parseLineItems(document.getElementById("inv-input").value, true);
+      const taxRate = (parseFloat(document.getElementById("inv-tax-input").value) || 0) / 100;
+
+      const computedSub = invItems.reduce((acc, i) => acc + i.qty * i.price, 0);
+      const expectedGross = Math.round((computedSub * (1 + taxRate)) * 100) / 100;
+      const declaredInput = parseFloat(document.getElementById("inv-declared-input").value);
+      const declaredTotal = isNaN(declaredInput) ? expectedGross : declaredInput;
+
+      const findings = [];
+      const mathDelta = Math.round((declaredTotal - expectedGross) * 100) / 100;
+      if (Math.abs(mathDelta) > 1) {
+        findings.push("[MATH_MISMATCH] Total facturado ($" + declaredTotal.toLocaleString("en-US") + ") difiere en $" + mathDelta.toLocaleString("en-US") + " de la suma de líneas + IVA ($" + expectedGross.toLocaleString("en-US") + ").");
+      }
+
+      let approvedNet = 0;
+      const usedPo = new Set(), usedGrn = new Set(), scores = [];
+
+      invItems.forEach(line => {
+        const poRes = resolveBestMatch(line.desc, poItems, usedPo);
+        const grnRes = resolveBestMatch(line.desc, grnItems, usedGrn);
+        if (!poRes.match) {
+          const unappGross = Math.round(line.qty * line.price * (1 + taxRate) * 100) / 100;
+          findings.push("[UNAPPROVED_ITEM] '" + line.desc + "' ($" + unappGross.toLocaleString("en-US") + " c/IVA) no figura en la Orden de Compra.");
+          return;
+        }
+        scores.push(poRes.score);
+        const grnQty = grnRes.match ? grnRes.match.qty : 0;
+        const payQty = Math.min(line.qty, grnQty);
+        const payPrice = Math.min(line.price, poRes.match.price);
+        approvedNet += payQty * payPrice;
+
+        if (line.qty > grnQty) {
+          findings.push("[OVER_BILLED_QTY] '" + line.desc + "': facturadas " + line.qty + " un. vs " + grnQty + " recibidas en remito.");
+        }
+        if (line.price > poRes.match.price + 0.01) {
+          findings.push("[PRICE_VARIANCE] '" + line.desc + "': facturado @ $" + line.price.toLocaleString("en-US") + " vs pactado @ $" + poRes.match.price.toLocaleString("en-US") + ".");
+        }
+      });
+
+      const approvedTotal = Math.round(approvedNet * (1 + taxRate) * 100) / 100;
+      const holdback = Math.max(0, Math.round((declaredTotal - approvedTotal) * 100) / 100);
+      const avgConf = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+      const isClean = findings.length === 0 && holdback <= 1;
+
+      const badge = document.getElementById("audit-status-badge");
+      badge.textContent = isClean ? "AUTO_APPROVE_PAYMENT" : "HOLD_PARTIAL_DISPUTE";
+      badge.className = isClean ? "badge badge-military" : "badge badge-alert";
+
+      document.getElementById("audit-payable").textContent = "$" + approvedTotal.toLocaleString("en-US");
+      document.getElementById("audit-holdback").textContent = "$" + holdback.toLocaleString("en-US");
+      document.getElementById("audit-match-conf").textContent = avgConf.toFixed(3);
+
+      const ul = document.getElementById("audit-findings-list");
+      ul.innerHTML = "";
+      if (isClean) {
+        const li = document.createElement("li");
+        li.innerHTML = '<span class="signal-tag">[100% VERIFIED]</span> Cantidades físicas, precios pactados y suma impositiva conciliados sin desvíos.';
+        ul.appendChild(li);
+      } else {
+        findings.forEach(f => {
+          const li = document.createElement("li");
+          li.innerHTML = f.replace(/^(\[[A-Z_]+\])/, '<span style="color:#F5C2C2;font-weight:700;">$1</span>');
+          ul.appendChild(li);
+        });
+      }
+
+      lastDisputeSummary = "AUDITORÍA 3-WAY MATCH | Facturado: $" + declaredTotal.toLocaleString("en-US") +
+        " | A Pagar Limpio: $" + approvedTotal.toLocaleString("en-US") +
+        " | Retención en Disputa: $" + holdback.toLocaleString("en-US") +
+        (findings.length ? "\nDetalle:\n- " + findings.join("\n- ") : "\nEstado: Aprobado sin observaciones.");
+    }
+
+    function loadProcurementPreset(type) {
+      if (type === "clean") {
+        document.getElementById("po-input").value = "10 canos termofusion agua 25mm @ $9200;\n4 valvulas esfericas bronce 3/4 @ $24800";
+        document.getElementById("grn-input").value = "10 canos termofusion 25mm;\n4 valvulas esfericas bronce 3/4";
+        document.getElementById("inv-input").value = "10 cano termofusion 25 mm @ $9200;\n4 valvula esferica bronce 3/4 @ $24800";
+        document.getElementById("inv-tax-input").value = "21";
+        document.getElementById("inv-declared-input").value = "231352";
+      } else {
+        document.getElementById("po-input").value = "40 bolsas Cemento Loma Negra 50kg @ $11500;\n12 barras Hierro Construccion 12mm @ $18500";
+        document.getElementById("grn-input").value = "35 bolsas Cemento Loma Negra 50kg;\n12 barras Hierro 12mm";
+        document.getElementById("inv-input").value = "40 bolsas Cemento Portland x 50 kg @ $12200;\n12 varillas Hierro 12 mm @ $18500;\n1 servicio Flete Descarga Obra @ $35000";
+        document.getElementById("inv-tax-input").value = "21";
+        document.getElementById("inv-declared-input").value = "901450";
+      }
+      runThreeWaySandbox();
+    }
+
+    function copyDisputeNotice() {
+      if (navigator.clipboard && lastDisputeSummary) {
+        navigator.clipboard.writeText(lastDisputeSummary);
+        const btn = document.getElementById("copy-claim-btn");
+        btn.textContent = "Dictamen Copiado";
+        setTimeout(() => { btn.textContent = "Copiar Reclamo Proveedor"; }, 1800);
+      }
+    }
 
     function applyBriefingData(data) {
       const b = data.briefing;
@@ -192,16 +397,8 @@
         document.getElementById("live-btc-pill").textContent = "BTC/USDT: $" + Math.round(liveBtcPrice).toLocaleString("en-US");
         document.getElementById("sim-price-source").textContent = "BINANCE LIVE";
       } catch (e) {
-        try {
-          const res2 = await fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot", { cache: "no-store" });
-          const d2 = await res2.json();
-          liveBtcPrice = parseFloat(d2.data.amount);
-          document.getElementById("live-btc-pill").textContent = "BTC/USD: $" + Math.round(liveBtcPrice).toLocaleString("en-US");
-          document.getElementById("sim-price-source").textContent = "COINBASE LIVE";
-        } catch (e2) {
-          document.getElementById("live-btc-pill").textContent = "BTC REF: $95,000";
-          document.getElementById("sim-price-source").textContent = "REF MODEL";
-        }
+        document.getElementById("live-btc-pill").textContent = "BTC REF: $95,000";
+        document.getElementById("sim-price-source").textContent = "REF MODEL";
       }
       updateSimulator();
     }
@@ -247,6 +444,7 @@
 
     document.getElementById("weekly-usdt").addEventListener("input", updateSimulator);
     document.getElementById("weeks-count").addEventListener("input", updateSimulator);
+    loadProcurementPreset("dispute");
     updateSimulator();
     loadLiveTelemetry();
     loadLiveBtcPrice();
