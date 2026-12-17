@@ -104,8 +104,8 @@
         <div class="panel-label"><span>TREASURY & 70-WEEK ACCUMULATION LEDGER</span><span>TARGET: 2028 HALVING</span></div>
         <div class="kpi-row">
           <div class="kpi"><div class="kpi-title">HORIZONTE</div><div class="kpi-val">70 SEM</div></div>
-          <div class="kpi"><div class="kpi-title">GROUNDING</div><div class="kpi-val" style="color:var(--tactical-green-bright);">100% PASS</div></div>
-          <div class="kpi"><div class="kpi-title">HALLUCINATIONS</div><div class="kpi-val">0.00%</div></div>
+          <div class="kpi"><div class="kpi-title">PRUEBA DE CITAS</div><div class="kpi-val" style="color:var(--tactical-green-bright);">4 preguntas</div></div>
+          <div class="kpi"><div class="kpi-title">ALCANCE</div><div class="kpi-val">Lab personal</div></div>
         </div>
         <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:.9rem;">Navegación cuantitativa de precisión: ignorar el ruido magnético de corto plazo y ejecutar compras disciplinadas calibradas por liquidez macroeconómica.</p>
         <div style="font-family:var(--mono);font-size:.78rem;background:var(--bg-obsidian);padding:.75rem;border-radius:4px;border:1px solid var(--border-subtle);margin-bottom:.65rem;">
@@ -190,7 +190,7 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         applyBriefingData(await res.json());
       } catch (e) {
-        applyBriefingData({ generated_at_utc: "2026-12-12T04:46:18Z", engine: "LIVE_ORCHESTRATOR:gemini-2.5-flash", upstream_sources: ["MACRO-ETL", "LLM-EVAL", "RAG-AUDIT"], briefing: { risk_regime: "DEFENSIVE_NEUTRAL", dca_execution_stance: "STAGGERED_LIMIT", executive_thesis: "Fed funds rate at 3.75% alongside a broad USD index of 122.4 and total assets of 7095000.0 musd under a LIQUIDITY_EXPANSION regime dictates a measured posture, while upstream AI pipelines maintain 100.0% schema and RAG integrity.", cited_signals: ["Macro liquidity regime is LIQUIDITY_EXPANSION with Fed funds rate at 3.75% [MACRO-ETL]", "USD broad index stands at 122.4 and Fed total assets at 7095000.0 musd [MACRO-ETL]", "LLM evaluation audited 3 models with a 100.0% schema pass rate [LLM-EVAL]", "RAG audit evaluated 4 queries achieving a 100.0% faithfulness pass rate [RAG-AUDIT]"] } });
+        applyBriefingData({ generated_at_utc: "sin datos", engine: "SIN CONEXIÓN", upstream_sources: [], briefing: { risk_regime: "—", dca_execution_stance: "—", executive_thesis: "No pude leer el último informe del agente. El detalle está en el repo autonomous-macro-ai-agent.", cited_signals: [] } });
       }
     }
 
