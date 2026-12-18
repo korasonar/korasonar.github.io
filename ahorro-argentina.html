@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Dónde convenía ahorrar en Argentina? · David Bustamante</title>
+  <meta name="description" content="Ahorrando $100.000 por mes desde dic-2023: peso, plazo fijo, dólar y Bitcoin, con y sin inflación. Tablero de Power BI con datos públicos." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Desde dic-2023, solo el plazo fijo le empató a la inflación" />
+  <meta property="og:description" content="Ahorrando $100.000 por mes: peso, plazo fijo, dólar oficial, dólar blue y Bitcoin, descontada la inflación. Tablero de Power BI con datos de INDEC, BCRA, Bluelytics y Binance." />
+  <meta property="og:image" content="https://korasonar.github.io/img/ahorro-argentina-powerbi.png" />
+  <meta property="og:image:width" content="2560" />
+  <meta property="og:image:height" content="1467" />
+  <meta property="og:url" content="https://korasonar.github.io/ahorro-argentina.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Desde dic-2023, solo el plazo fijo le empató a la inflación" />
+  <meta name="twitter:description" content="Ahorrando $100.000 por mes: peso, plazo fijo, dólar y Bitcoin, descontada la inflación. Tablero de Power BI con datos públicos." />
+  <meta name="twitter:image" content="https://korasonar.github.io/img/ahorro-argentina-powerbi.png" />
+  <style>
+    :root { --bg:#0A0D10; --panel:#10151B; --line:#1F2A36; --text:#F4F6F8; --muted:#93A1B0; --green:#5B8273; --link:#8AB4F8; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; }
+    .wrap { max-width:960px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+    a { color:var(--link); }
+    .kicker { font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+    h1 { font-size:1.9rem; line-height:1.2; margin:.4rem 0 .8rem; }
+    p { color:var(--muted); margin-bottom:1rem; max-width:720px; }
+    img { width:100%; border-radius:6px; border:1px solid var(--line); margin:1rem 0 1.5rem; background:#fff; }
+    table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.95rem; }
+    th, td { padding:.45rem .9rem; border-bottom:1px solid var(--line); text-align:left; }
+    td.n { text-align:right; font-family:var(--mono); }
+    .links { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+    .btn { font-family:var(--mono); font-size:.8rem; text-decoration:none; color:var(--text); padding:.5rem .85rem; border:1px solid var(--line); background:var(--panel); border-radius:4px; }
+    small { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">Proyecto de Power BI · David Bustamante</div>
+    <h1>Desde dic-2023, solo el plazo fijo le empató a la inflación</h1>
+    <p>Si alguien ahorró $100.000 por mes desde diciembre de 2023, ¿cuánto tiene hoy según dónde los puso? En pesos nominales parece que todo ganó. Descontando la inflación (261,9% acumulada), la historia cambia.</p>
+    <img src="./img/ahorro-argentina-powerbi.png" alt="Tablero de Power BI: valor de ahorrar $100.000 por mes en cinco opciones, en pesos de octubre de 2026" />
+    <table>
+      <tr><th>Opción</th><th>Nominal</th><th>Real (pesos de oct-2026)</th></tr>
+      <tr><td>Plazo fijo</td><td class="n">+63,07%</td><td class="n">+0,33%</td></tr>
+      <tr><td>Dólar oficial</td><td class="n">+41,80%</td><td class="n">−12,75%</td></tr>
+      <tr><td>Bitcoin</td><td class="n">+33,31%</td><td class="n">−17,98%</td></tr>
+      <tr><td>Dólar blue</td><td class="n">+22,36%</td><td class="n">−24,71%</td></tr>
+      <tr><td>Pesos sin invertir</td><td class="n">0,00%</td><td class="n">−38,47%</td></tr>
+    </table>
+    <p>Datos públicos de INDEC, BCRA, Bluelytics y Binance. Ojo: hasta abril de 2025 había cepo, y Bitcoin depende mucho de la fecha de corte. No incluye comisiones ni impuestos. No es asesoramiento financiero.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/korasonar/ahorro-argentina-powerbi" target="_blank" rel="noopener">Código, datos y el .pbix</a>
+      <a class="btn" href="./">Más proyectos</a>
+    </div>
+  </div>
+</body>
+</html>
