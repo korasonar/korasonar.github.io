@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antes vs ahora: ahorrar en Argentina · David Bustamante</title>
+  <meta name="description" content="Ahorrar $100.000 por mes durante 35 meses en la gestión anterior y en la actual, descontada la inflación. Datos de INDEC, BCRA, Bluelytics y Binance." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Antes vs ahora: la misma plata, dos gestiones" />
+  <meta property="og:description" content="Ahorrar $100.000 por mes durante 35 meses en la gestión anterior y en la actual, descontada la inflación. Datos de INDEC, BCRA, Bluelytics y Binance." />
+  <meta property="og:image" content="https://korasonar.github.io/img/comparacion-ahorro.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="921" />
+  <meta property="og:url" content="https://korasonar.github.io/comparacion-ahorro.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Antes vs ahora: la misma plata, dos gestiones" />
+  <meta name="twitter:description" content="Ahorrar $100.000 por mes durante 35 meses en la gestión anterior y en la actual, descontada la inflación. Datos de INDEC, BCRA, Bluelytics y Binance." />
+  <meta name="twitter:image" content="https://korasonar.github.io/img/comparacion-ahorro.jpg" />
+  <style>
+    :root { --bg:#0A0D10; --panel:#10151B; --line:#1F2A36; --text:#F4F6F8; --muted:#93A1B0; --green:#5B8273; --link:#8AB4F8; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; }
+    .wrap { max-width:960px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+    a { color:var(--link); }
+    .kicker { font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+    h1 { font-size:1.9rem; line-height:1.2; margin:.4rem 0 .8rem; }
+    p { color:var(--muted); margin-bottom:1rem; max-width:720px; }
+    img { width:100%; border-radius:6px; border:1px solid var(--line); margin:1rem 0 1.5rem; background:#fff; }
+    table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.95rem; }
+    th, td { padding:.45rem .9rem; border-bottom:1px solid var(--line); text-align:left; }
+    td.n { text-align:right; font-family:var(--mono); }
+    .links { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+    .btn { font-family:var(--mono); font-size:.8rem; text-decoration:none; color:var(--text); padding:.5rem .85rem; border:1px solid var(--line); background:var(--panel); border-radius:4px; }
+    small { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">Proyecto de Power BI · David Bustamante</div>
+    <h1>Antes vs ahora: la misma plata, dos gestiones</h1>
+    <p>La misma cuenta en las dos ventanas: $100.000 al inicio de cada mes durante 35 meses, descontada la inflación.</p>
+    <img src="./img/antes-vs-ahora.png" alt="Tablero de Power BI: ganancia o pérdida real por opción en cada gestión, e inflación mensual de dic-2019 a oct-2026" />
+    <table>
+      <tr><th>Opción</th><th>Dic-19 a oct-22</th><th>Dic-23 a oct-26</th></tr>
+      <tr><td>Plazo fijo</td><td class="n">−16,6%</td><td class="n">+0,3%</td></tr>
+      <tr><td>Dólar oficial</td><td class="n">−21,8%</td><td class="n">−12,8%</td></tr>
+      <tr><td>Bitcoin</td><td class="n">+25,5%</td><td class="n">−18,0%</td></tr>
+      <tr><td>Dólar blue</td><td class="n">−13,5%</td><td class="n">−24,7%</td></tr>
+      <tr><td>Pesos sin invertir</td><td class="n">−56,3%</td><td class="n">−38,5%</td></tr>
+    </table>
+    <p>En esos 35 meses los precios subieron 276,5% en el tramo anterior y 354,0% en el actual, que arranca con el salto de diciembre de 2023. Antes la inflación se aceleraba; ahora se frena.</p>
+    <p>Ojo: el dólar oficial tuvo cepo en toda la ventana anterior y hasta abril de 2025 en la actual. La ventana anterior no incluye el último año de esa gestión. Bitcoin depende del ciclo mundial, no del gobierno. No incluye comisiones ni impuestos. No es asesoramiento financiero.</p>
+    <p>Fuentes: INDEC, BCRA, Bluelytics y Binance.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/korasonar/ahorro-argentina-powerbi/tree/main/antes_ahora" target="_blank" rel="noopener">Código y datos</a>
+      <a class="btn" href="./ahorro-argentina.html">El primer tablero</a>
+      <a class="btn" href="./">Más proyectos</a>
+    </div>
+  </div>
+</body>
+</html>
